@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { WobbleBorder } from '../../WobbleBorder';
 import { useElementSize } from '../../useElementSize';
+import { useSeedMorph } from '../../useSeedMorph';
 import { Sparks } from '../../Sparks';
 import { STROKE_FREQUENCY } from '../../strokeDefaults';
 import styles from './Button.module.css';
@@ -34,9 +35,11 @@ export const Button = React.forwardRef<HTMLElement, ButtonProps>(
   ) {
     const [setRef, size] = useElementSize<HTMLElement>(ref);
     const [burstKey, setBurstKey] = React.useState(0);
-    // Re-rolled on every hover-in so the outline redraws with a fresh
-    // wobble each time, instead of jittering continuously while hovered.
-    const [seed, setSeed] = React.useState(BASE_SEED);
+    // Re-rolled on every hover-in so the outline redraws with a fresh wobble
+    // each time, instead of jittering continuously while hovered. The new
+    // seed is morphed to rather than swapped in, so the line flows into its
+    // next shape instead of popping.
+    const { seed, seedTo, mix, morphTo } = useSeedMorph(BASE_SEED);
     const classes = [styles.button, styles[variant], className].filter(Boolean).join(' ');
 
     return (
@@ -46,7 +49,7 @@ export const Button = React.forwardRef<HTMLElement, ButtonProps>(
         onPointerEnter={
           variant === 'outlined'
             ? (event) => {
-                if (!props.disabled) setSeed((s) => s + 7);
+                if (!props.disabled) morphTo(seed + 7);
                 onPointerEnter?.(event);
               }
             : onPointerEnter
@@ -64,7 +67,15 @@ export const Button = React.forwardRef<HTMLElement, ButtonProps>(
         {variant === 'outlined' && (
           <>
             {showStroke && (
-              <WobbleBorder width={size.width} height={size.height} radius={10} seed={seed} frequency={strokeFrequency} />
+              <WobbleBorder
+                width={size.width}
+                height={size.height}
+                radius={10}
+                seed={seed}
+                seedTo={seedTo}
+                mix={mix}
+                frequency={strokeFrequency}
+              />
             )}
             {burstKey > 0 && <Sparks key={burstKey} />}
           </>

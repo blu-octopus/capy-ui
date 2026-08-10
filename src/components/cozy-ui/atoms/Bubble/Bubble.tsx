@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { roundedRectBoundary, generateWobbleRibbon, type BoundarySample } from '../../../../sketch';
+import { roundedRectBoundary, generateWobbleRibbon, type BoundarySample } from 'wobble-svg';
 import { useElementSize } from '../../useElementSize';
 import { STROKE_WIDTH, STROKE_FREQUENCY, STROKE_WIGGLE, STROKE_WIDTH_VARIANCE } from '../../strokeDefaults';
 import styles from './Bubble.module.css';
@@ -38,7 +38,7 @@ export interface BubbleProps extends React.ComponentPropsWithoutRef<'div'> {
 
 /**
  * The plain hand-drawn pill, no tail — grows with its content. The outline
- * is a generated, variable-width ribbon (see `src/sketch`), not a stroked
+ * is a generated, variable-width ribbon (via `wobble-svg`), not a stroked
  * rect or a tiled border-image: a hand-drawn line doesn't repeat at a fixed
  * period (tiling always shows a seam) and doesn't hold a constant width
  * (that's what makes a stroke read as machine-drawn). Pure path generation

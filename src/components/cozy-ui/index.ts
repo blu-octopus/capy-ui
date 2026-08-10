@@ -1,5 +1,5 @@
 // Shared
-export * from '../../sketch';
+export * from 'wobble-svg';
 
 // Atoms
 export * from './atoms/BatteryIndicator';

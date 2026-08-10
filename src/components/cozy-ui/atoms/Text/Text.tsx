@@ -21,7 +21,7 @@ export type TextVariant = keyof typeof TEXT_VARIANTS;
  * which distorts real HTML text just as well as SVG shapes.
  *
  * WEB ONLY. Every other hand-drawn shape in this library moved to generated
- * path geometry (`src/sketch`) so it renders anywhere, including
+ * path geometry (the `wobble-svg` package) so it renders anywhere, including
  * react-native-svg — which implements neither of these two filter
  * primitives. Glyphs are the one case with no path-generation equivalent:
  * there's no boundary to offset without converting live text to outlines.

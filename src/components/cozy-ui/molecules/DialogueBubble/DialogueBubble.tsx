@@ -7,7 +7,7 @@ import {
   type BubbleProps,
 } from '../../atoms/Bubble';
 import bubbleStyles from '../../atoms/Bubble/Bubble.module.css';
-import { generateWobbleRibbon, type Point, type BoundarySample } from '../../../../sketch';
+import { generateWobbleRibbon, segmentNormal, type Point, type BoundarySample } from 'wobble-svg';
 import { useElementSize } from '../../useElementSize';
 import { STROKE_WIGGLE, STROKE_WIDTH_VARIANCE } from '../../strokeDefaults';
 
@@ -104,13 +104,6 @@ function edgeCenterline(edge: Edge, width: number, height: number): number {
     case 'left':
       return BUBBLE_STROKE_WIDTH / 2;
   }
-}
-
-function segmentNormal(a: Point, b: Point) {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const len = Math.hypot(dx, dy) || 1;
-  return { nx: dy / len, ny: -dx / len };
 }
 
 /**
